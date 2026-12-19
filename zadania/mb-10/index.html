@@ -12,10 +12,15 @@
       <div class="col-12 col-lg-8">
         <h1 class="mb-4">Dodaj grę do katalogu</h1>
 
-        <form id="formularzGry" class="row g-3">
+        <div id="komunikatSukces" class="alert alert-success d-none" role="alert">
+          Gra została poprawnie dodana do katalogu.
+        </div>
+
+        <form id="formularzGry" class="row g-3 needs-validation" novalidate>
           <div class="col-12 col-md-8">
             <label for="nazwa" class="form-label">Nazwa gry</label>
             <input type="text" class="form-control" id="nazwa" required minlength="2" placeholder="np. Osadnicy z Catanu">
+            <div class="invalid-feedback">Podaj nazwę gry (minimum 2 znaki).</div>
           </div>
 
           <div class="col-12 col-md-4">
@@ -26,39 +31,46 @@
               <option value="rodzinna">Rodzinna</option>
               <option value="imprezowa">Imprezowa</option>
             </select>
+            <div class="invalid-feedback">Wybierz kategorię z listy.</div>
           </div>
 
           <div class="col-12 col-md-6">
             <label for="wydawca" class="form-label">Wydawca</label>
             <input type="text" class="form-control" id="wydawca" required placeholder="np. Rebel">
+            <div class="invalid-feedback">Podaj nazwę wydawcy.</div>
           </div>
 
           <div class="col-6 col-md-3">
             <label for="graczeMin" class="form-label">Min. graczy</label>
             <input type="number" class="form-control" id="graczeMin" required min="1" max="20" value="2">
+            <div class="invalid-feedback">Podaj liczbę od 1 do 20.</div>
           </div>
 
           <div class="col-6 col-md-3">
             <label for="graczeMax" class="form-label">Max. graczy</label>
             <input type="number" class="form-control" id="graczeMax" required min="1" max="20" value="4">
+            <div class="invalid-feedback">Podaj liczbę od 1 do 20.</div>
           </div>
 
           <div class="col-12 col-md-6">
             <label for="cena" class="form-label">Cena</label>
-            <div class="input-group">
+            <div class="input-group has-validation">
               <input type="number" class="form-control" id="cena" required min="1" step="0.01" placeholder="149.00">
               <span class="input-group-text">zł</span>
+              <div class="invalid-feedback">Podaj poprawną cenę (minimum 1 zł).</div>
             </div>
           </div>
 
           <div class="col-12 col-md-6">
             <label for="wiek" class="form-label">Minimalny wiek</label>
             <input type="number" class="form-control" id="wiek" required min="3" max="99" value="8">
+            <div class="invalid-feedback">Podaj wiek od 3 do 99 lat.</div>
           </div>
 
           <div class="col-12">
             <label for="opis" class="form-label">Krótki opis</label>
             <textarea class="form-control" id="opis" rows="3" required minlength="10" placeholder="Opisz zasady lub cel gry..."></textarea>
+            <div class="invalid-feedback">Opis musi mieć co najmniej 10 znaków.</div>
           </div>
 
           <div class="col-12">
@@ -67,6 +79,7 @@
               <label class="form-check-label" for="dostepna">
                 Potwierdzam, że dane gry są poprawne
               </label>
+              <div class="invalid-feedback">Musisz zaznaczyć potwierdzenie przed wysłaniem.</div>
             </div>
           </div>
 
@@ -80,5 +93,28 @@
   </main>
 
   <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const formularz = document.getElementById("formularzGry");
+    const komunikat = document.getElementById("komunikatSukces");
+
+    formularz.addEventListener("submit", (zdarzenie) => {
+      zdarzenie.preventDefault();
+
+      if (!formularz.checkValidity()) {
+        formularz.classList.add("was-validated");
+        komunikat.classList.add("d-none");
+        return;
+      }
+
+      komunikat.classList.remove("d-none");
+      formularz.reset();
+      formularz.classList.remove("was-validated");
+    });
+
+    formularz.addEventListener("reset", () => {
+      formularz.classList.remove("was-validated");
+      komunikat.classList.add("d-none");
+    });
+  </script>
 </body>
 </html>
